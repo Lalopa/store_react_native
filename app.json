@@ -1,22 +1,44 @@
 {
   "expo": {
-    "name": "myApp",
-    "slug": "myApp",
+    "name": "Softtek store",
+    "slug": "Softtek store",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "myapp",
+    "icon": "./assets/images/softtek.png",
+    "scheme": "softtek-store",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/softtek.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "splash": {
+        "image": "./assets/images/softtek.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#ffffff"
+      },
+      "bundleIdentifier": "com.anonymous.Softtekstore"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "splash": {
+        "image": "./assets/images/softtek.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#ffffff",
+        "mdpi": "./assets/images/softtek.png",
+        "hdpi": "./assets/images/softtek.png",
+        "xhdpi": "./assets/images/softtek.png",
+        "xxhdpi": "./assets/images/softtek.png",
+        "xxxhdpi": "./assets/images/softtek.png"
+      },
+      "package": "com.anonymous.Softtekstore"
     },
     "web": {
       "bundler": "metro",
@@ -28,7 +50,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/softtek.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
