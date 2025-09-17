@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
@@ -15,7 +16,7 @@ import productsServices from '../services/products.services';
 import { Product, usePersistProductsStore } from '../stores/useProducts';
 
 export default function HomeScreen() {
-  const { products, loading, error, setProducts, setLoading, setError } = usePersistProductsStore();
+  const { products, loading, error, setProducts, setLoading, setError, toggleFavorite, isFavorite } = usePersistProductsStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
 
@@ -48,6 +49,10 @@ export default function HomeScreen() {
       pathname: '../product-detail',
       params: { productId: product.id.toString() }
     });
+  };
+
+  const handleToggleFavorite = (product: Product) => {
+    toggleFavorite(product.id);
   };
 
   const handleSearch = async () => {
@@ -85,6 +90,16 @@ export default function HomeScreen() {
           <Text style={styles.stock}>Stock: {item.stock}</Text>
         </View>
       </View>
+      <TouchableOpacity
+        style={styles.favoriteButton}
+        onPress={() => handleToggleFavorite(item)}
+      >
+        <Ionicons
+          name={isFavorite(item.id) ? 'heart' : 'heart-outline'}
+          size={20}
+          color={isFavorite(item.id) ? '#e74c3c' : '#666'}
+        />
+      </TouchableOpacity>
     </TouchableOpacity>
   );
 
@@ -220,6 +235,7 @@ const styles = StyleSheet.create({
     shadowRadius: 3.84,
     elevation: 5,
     overflow: 'hidden',
+    position: 'relative',
   },
   productImage: {
     width: '100%',
@@ -258,6 +274,16 @@ const styles = StyleSheet.create({
   stock: {
     fontSize: 12,
     color: '#666',
-    justifyContent: 'flex-end',
+  },
+  favoriteButton: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    borderRadius: 20,
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

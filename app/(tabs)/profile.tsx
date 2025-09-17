@@ -19,7 +19,7 @@ export default function ProfileScreen() {
   const handleLogout = () => {
     Alert.alert(
       'Cerrar Sesión',
-      '¿Estás seguro de que quieres cerrar sesión?',
+    '¿Estás seguro de que quieres cerrar sesión?',
       [
         {
           text: 'Cancelar',

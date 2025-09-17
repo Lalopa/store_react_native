@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
@@ -12,7 +13,7 @@ import {
   View,
 } from 'react-native';
 import productsServices from './services/products.services';
-import { Product } from './stores/useProducts';
+import { Product, usePersistProductsStore } from './stores/useProducts';
 
 const { width } = Dimensions.get('window');
 
@@ -22,6 +23,7 @@ export default function ProductDetailScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const { toggleFavorite, isFavorite } = usePersistProductsStore();
 
   const loadProduct = useCallback(async () => {
     try {
@@ -60,6 +62,12 @@ export default function ProductDetailScreen() {
         { text: 'Comprar', onPress: () => Alert.alert('¡Compra exitosa!', 'Gracias por tu compra') },
       ]
     );
+  };
+
+  const handleToggleFavorite = () => {
+    if (product) {
+      toggleFavorite(product.id);
+    }
   };
 
   if (loading) {
@@ -156,6 +164,18 @@ export default function ProductDetailScreen() {
             <Text style={styles.buyNowText}>Comprar Ahora</Text>
           </TouchableOpacity>
         </View>
+
+        <TouchableOpacity style={styles.favoriteButton} onPress={handleToggleFavorite}>
+          <Ionicons
+            name={product && isFavorite(product.id) ? 'heart' : 'heart-outline'}
+            size={20}
+            color={product && isFavorite(product.id) ? '#e74c3c' : '#666'}
+            style={styles.favoriteIcon}
+          />
+          <Text style={styles.favoriteText}>
+            {product && isFavorite(product.id) ? 'En Favoritos' : 'Agregar a Favoritos'}
+          </Text>
+        </TouchableOpacity>
       </View>
     </ScrollView>
   );
@@ -346,5 +366,25 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 16,
     fontWeight: '600',
+  },
+  favoriteButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#f8f9fa',
+    paddingVertical: 15,
+    paddingHorizontal: 20,
+    borderRadius: 25,
+    marginTop: 15,
+    borderWidth: 1,
+    borderColor: '#e9ecef',
+  },
+  favoriteIcon: {
+    marginRight: 8,
+  },
+  favoriteText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#333',
   },
 });
